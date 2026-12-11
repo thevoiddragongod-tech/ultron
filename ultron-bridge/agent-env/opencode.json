@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "servers": {
+      "ultron": {
+        "type": "local",
+        "command": [
+          "node",
+          "/data/user/0/ai.antigem/files/home/projects/ultron-bridge/ultron-mcp.mjs"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+# Secrets / signing
+keystore.properties
+*.jks
+*.keystore
+data/token.txt
+data/internal.secret
+
+# Models & binaries
+*.litertlm
+*.litertlm.part
+*.apk
+*.aab
+
+# Android / Gradle
+build/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+captures/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Databases & runtime data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+ultron-bridge/data/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log

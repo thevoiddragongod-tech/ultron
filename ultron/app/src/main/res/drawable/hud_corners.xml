@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Top-left corner -->
+    <item>
+        <rotate android:fromDegrees="0" android:pivotX="0%" android:pivotY="0%">
+            <shape android:shape="line">
+                <stroke android:width="2dp" android:color="@color/red" />
+                <size android:width="24dp" android:height="2dp" />
+            </shape>
+        </rotate>
+    </item>
+    <item>
+        <rotate android:fromDegrees="0" android:pivotX="0%" android:pivotY="0%">
+            <shape android:shape="line">
+                <stroke android:width="2dp" android:color="@color/red" />
+                <size android:width="2dp" android:height="24dp" />
+            </shape>
+        </rotate>
+    </item>
+    <!-- Top-right corner -->
+    <item android:right="0dp">
+        <rotate android:fromDegrees="0" android:pivotX="100%" android:pivotY="0%">
+            <shape android:shape="line">
+                <stroke android:width="2dp" android:color="@color/red" />
+                <size android:width="24dp" android:height="2dp" />
+            </shape>
+        </rotate>
+    </item>
+    <item android:right="0dp">
+        <rotate android:fromDegrees="0" android:pivotX="100%" android:pivotY="0%">
+            <shape android:shape="line">
+                <stroke android:width="2dp" android:color="@color/red" />
+                <size android:width="2dp" android:height="24dp" />
+            </shape>
+        </rotate>
+    </item>
+    <!-- Bottom-left corner -->
+    <item android:bottom="0dp">
+        <rotate android:fromDegrees="0" android:pivotX="0%" android:pivotY="100%">
+            <shape android:shape="line">
+                <stroke android:width="2dp" android:color="@color/red" />
+                <size android:width="24dp" android:height="2dp" />
+            </shape>
+        </rotate>
+    </item>
+    <item android:bottom="0dp">
+        <rotate android:fromDegrees="0" android:pivotX="0%" android:pivotY="100%">
+            <shape android:shape="line">
+                <stroke android:width="2dp" android:color="@color/red" />
+                <size android:width="2dp" android:height="24dp" />
+            </shape>
+        </rotate>
+    </item>
+    <!-- Bottom-right corner -->
+    <item android:right="0dp" android:bottom="0dp">
+        <rotate android:fromDegrees="0" android:pivotX="100%" android:pivotY="100%">
+            <shape android:shape="line">
+                <stroke android:width="2dp" android:color="@color/red" />
+                <size android:width="24dp" android:height="2dp" />
+            </shape>
+        </rotate>
+    </item>
+    <item android:right="0dp" android:bottom="0dp">
+        <rotate android:fromDegrees="0" android:pivotX="100%" android:pivotY="100%">
+            <shape android:shape="line">
+                <stroke android:width="2dp" android:color="@color/red" />
+                <size android:width="2dp" android:height="24dp" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

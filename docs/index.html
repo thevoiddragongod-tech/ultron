@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ULTRON - Sovereign Offline AI for Android</title>
+<style>
+  :root { --red: #ff3c3c; --bg: #0a0809; --panel: #141013; --line: #2a2226; --text: #e8e2e4; --muted: #8a7f84; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: ui-monospace, 'SF Mono', Menlo, monospace; line-height: 1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
+  header { text-align: center; padding: 40px 0 32px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); letter-spacing: .35em; color: var(--red); text-shadow: 0 0 30px rgba(255,60,60,.35); }
+  .tagline { color: var(--muted); letter-spacing: .2em; font-size: .8rem; text-transform: uppercase; margin-top: 10px; }
+  .hero-cta { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  a.btn { display: inline-block; padding: 12px 22px; border: 1px solid var(--red); color: var(--red); text-decoration: none; letter-spacing: .1em; font-size: .85rem; transition: .2s; }
+  a.btn:hover { background: var(--red); color: var(--bg); }
+  a.btn.ghost { border-color: var(--line); color: var(--muted); }
+  a.btn.ghost:hover { border-color: var(--text); color: var(--text); }
+  section { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: .8rem; letter-spacing: .25em; color: var(--red); text-transform: uppercase; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: 16px; }
+  .card b { display: block; margin-bottom: 4px; color: var(--text); }
+  .card span { color: var(--muted); font-size: .85rem; }
+  ul { list-style: none; }
+  li { padding: 6px 0 6px 18px; position: relative; color: var(--muted); }
+  li::before { content: '▸'; position: absolute; left: 0; color: var(--red); }
+  code { background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; font-size: .85em; color: #ff8a8a; }
+  pre { background: var(--panel); border: 1px solid var(--line); padding: 14px; overflow-x: auto; font-size: .85rem; margin: 10px 0; }
+  footer { text-align: center; color: var(--muted); font-size: .75rem; padding-top: 28px; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ULTRON</h1>
+    <div class="tagline">Sovereign Offline AI · Android · No Strings</div>
+    <div class="hero-cta">
+      <a class="btn" href="https://github.com/thevoiddragongod-tech/ultron">View on GitHub</a>
+      <a class="btn ghost" href="https://github.com/thevoiddragongod-tech/ultron/blob/main/README.md">Documentation</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Capabilities</h2>
+    <div class="grid">
+      <div class="card"><b>Offline Neural Core</b><span>Open-weight models run on-device via LiteRT-LM. Nothing leaves the phone.</span></div>
+      <div class="card"><b>Phone Control</b><span>17 MCP tools: calls, WhatsApp, SMS, notifications, TTS, apps, hardware, shell.</span></div>
+      <div class="card"><b>Live Voice</b><span>Continuous, interruptible conversation. Speak freely - Ultron listens back.</span></div>
+      <div class="card"><b>Model Matrix</b><span>Gemma 4 E2B · DeepSeek-R1 1.5B · Nemotron 3 Nano 4B - switch without re-downloading.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Architecture</h2>
+    <ul>
+      <li><code>ultron/</code> - Android app (Kotlin) with the LiteRT-LM inference engine</li>
+      <li><code>ultron-bridge/</code> - local MCP server (Node.js) exposing phone tools on <code>127.0.0.1:7747</code></li>
+      <li><code>mini-app/</code> - 4-tab HUD: Core · Matrix · Systems · Cortex</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Build</h2>
+    <pre>cd ultron
+./gradlew :app:assembleRelease   # Android SDK 36 + JDK 17
+
+cd ultron-bridge
+node server.mjs                 # Node 20+, listens on :7747</pre>
+  </section>
+
+  <section>
+    <h2>Open for Developers</h2>
+    <ul>
+      <li>Vision support (multimodal model)</li>
+      <li>Wake-word detection ("Hey Ultron")</li>
+      <li>More MCP tools: calendar, contacts, files</li>
+      <li>Conversation sync &amp; export</li>
+    </ul>
+  </section>
+
+  <footer>MIT LICENSE · BUILT BY THEVOIDDRAGONGOD-TECH · ULTRON CORE ONLINE</footer>
+</div>
+</body>
+</html>

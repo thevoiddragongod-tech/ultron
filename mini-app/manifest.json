@@ -1,0 +1,44 @@
+{
+  "manifest_version": 1,
+  "id": "com.ultron.assistant",
+  "name": "ULTRON",
+  "version": "2.1.0",
+  "version_code": 2100000,
+  "description": "Sovereign Phone AI Assistant — Voice Core, MCP Control & Termux Bridge",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#B71C1C",
+  "permissions": {
+    "network": true,
+    "localhost": {
+      "ports": [7747]
+    },
+    "storage": {
+      "folders": [
+        { "path": "~/projects/ultron-bridge/data", "access": "read" },
+        { "path": "/sdcard/Download", "access": "readwrite" }
+      ],
+      "pick": "readwrite"
+    },
+    "notifications": true,
+    "background": true,
+    "clipboard": true,
+    "microphone": true,
+    "camera": true,
+    "mcp": [
+      "notes_mcp",
+      "theme_mcp",
+      "browser_mcp",
+      "terminal_mcp",
+      "extension_google-flow"
+    ]
+  },
+  "background": {
+    "script": "background.js",
+    "type": "module"
+  },
+  "intents": [
+    { "action": "share", "types": ["text/plain", "text/uri-list", "image/*", "*/*"] },
+    { "action": "view", "types": ["text/plain", "text/uri-list", "image/*"] }
+  ]
+}

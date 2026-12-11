@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Avengers / Ultron futuristic palette -->
+    <color name="bg">#050505</color>
+    <color name="surface">#0A0A0C</color>
+    <color name="stroke">#1A1A22</color>
+    <color name="red">#FF1700</color>
+    <color name="red_deep">#5A0000</color>
+    <color name="red_glow">#2A0504</color>
+    <color name="cyan">#00D9FF</color>
+    <color name="cyan_dim">#004A5C</color>
+    <color name="text">#E8EEF2</color>
+    <color name="muted">#8A949C</color>
+    <color name="user_bubble">#0F1418</color>
+    <color name="bot_bubble">#0E0E10</color>
+    <color name="scanline">#FF1700</color>
+</resources>

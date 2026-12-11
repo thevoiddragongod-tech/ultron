@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Scanline overlay -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#22FF1700"
+                android:centerColor="#00FF1700"
+                android:endColor="#22FF1700"
+                android:type="linear"
+                android:angle="90" />
+        </shape>
+    </item>
+</layer-list>

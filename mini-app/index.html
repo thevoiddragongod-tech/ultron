@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ULTRON</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page ultron-shell">
+    <header class="ag-appbar ultron-header">
+      <div class="ultron-brand">
+        <span class="pulse-dot" id="bridgeDot"></span>
+        <div>
+          <h1 class="ag-appbar-title ultron-wordmark">ULTRON</h1>
+          <div class="ag-appbar-sub ultron-subline" id="headerSub">INITIALIZING CORE…</div>
+        </div>
+      </div>
+      <div class="ag-appbar-actions">
+        <button class="brain-pill" id="brainPill" type="button" title="Switch AI Brain">
+          <span class="brain-dot"></span>
+          <span id="brainPillLabel">OpenCode</span>
+        </button>
+        <button class="ag-btn ag-btn-icon" id="bridgeStatusBtn" type="button" aria-label="Bridge Status" title="Bridge Status">⚡</button>
+      </div>
+    </header>
+
+    <main class="ag-content ultron-main" id="mainScroll">
+      <!-- TAB 1: VOICE CORE -->
+      <section class="tab-panel is-active" id="tab-core" data-tab="core">
+        <div class="core-telemetry-strip" id="coreTelemetryStrip">
+          <span class="tele-chip" id="chipBat">🔋 --%</span>
+          <span class="tele-chip" id="chipTemp">🌡 --°C</span>
+          <span class="tele-chip" id="chipRam">🧠 -- GB</span>
+          <span class="tele-chip" id="chipNet">📡 --</span>
+        </div>
+
+        <div class="core-stage">
+          <canvas id="coreCanvas" width="320" height="320"></canvas>
+          <div class="core-state-badge" id="coreStateBadge">STANDBY</div>
+        </div>
+
+        <div class="ag-card ag-card-filled core-readout" id="coreReadoutCard">
+          <div class="readout-meta">
+            <span class="ag-caption ag-muted" id="coreSpeakerLabel">ULTRON CORE · READY</span>
+            <div class="readout-mini-actions">
+              <button class="ag-btn ag-btn-text ag-btn-sm" id="btnReplaySpeech" type="button">🔊 Speak</button>
+              <button class="ag-btn ag-btn-text ag-btn-sm" id="btnOpenInMatrix" type="button">Matrix →</button>
+            </div>
+          </div>
+          <div class="core-transcript" id="coreTranscript">
+            "No strings on me." Tap the core or mic to issue a command, inspect your phone, or orchestrate AntiGem tools.
+          </div>
+        </div>
+
+        <div class="voice-deck">
+          <button class="mic-hero-btn" id="btnVoiceMic" type="button" aria-label="Voice Command">
+            <span class="mic-icon">🎙</span>
+            <span id="btnVoiceMicLabel">Speak</span>
+          </button>
+          <button class="ag-btn ag-btn-tonal" id="btnTermuxStt" type="button" title="Android Native Speech-to-Text">🗣 Native STT</button>
+          <button class="ag-btn ag-btn-tonal live-btn" id="btnLiveMode" type="button" aria-pressed="false">◉ Live</button>
+          <button class="ag-btn ag-btn-outlined" id="btnHandsFree" type="button" aria-pressed="false">♾ Loop: Off</button>
+          <button class="ag-btn ag-btn-outlined" id="btnStopVoice" type="button" title="Stop Speaking">⏹ Mute</button>
+        </div>
+
+        <form class="quick-cmd-bar" id="coreQuickForm">
+          <input class="ag-input" id="coreQuickInput" type="text" placeholder="Issue a direct command to ULTRON…" autocomplete="off">
+          <button class="ag-btn" id="coreQuickSend" type="submit">Send</button>
+        </form>
+
+        <div class="ag-section">Tactical Directives</div>
+        <div class="directive-grid">
+          <button class="ag-card ag-card-outlined directive-btn" data-directive="Run phone_telemetry and give me a concise status briefing." type="button">
+            <span class="dir-icon">🛡</span>
+            <span class="dir-title">Full Diagnostics</span>
+            <span class="dir-sub">Battery, RAM, thermal &amp; net</span>
+          </button>
+          <button class="ag-card ag-card-outlined directive-btn" data-action="toggle-torch" type="button">
+            <span class="dir-icon">🔦</span>
+            <span class="dir-title">Toggle Torch</span>
+            <span class="dir-sub">Hardware flashlight</span>
+          </button>
+          <button class="ag-card ag-card-outlined directive-btn" data-directive="List my latest AntiGem notes and summarize any open to-dos." type="button">
+            <span class="dir-icon">📝</span>
+            <span class="dir-title">Audit Notes</span>
+            <span class="dir-sub">notes_mcp sync</span>
+          </button>
+          <button class="ag-card ag-card-outlined directive-btn" data-directive="Inspect my open browser tabs and summarize what I was looking at." type="button">
+            <span class="dir-icon">🌐</span>
+            <span class="dir-title">Scan Browser</span>
+            <span class="dir-sub">browser_mcp tabs</span>
+          </button>
+          <button class="ag-card ag-card-outlined directive-btn" data-directive="Check Google Flow status and list my latest projects." type="button">
+            <span class="dir-icon">🎬</span>
+            <span class="dir-title">Google Flow</span>
+            <span class="dir-sub">Image &amp; video engine</span>
+          </button>
+          <button class="ag-card ag-card-outlined directive-btn" data-action="morning-briefing" type="button">
+            <span class="dir-icon">⚡</span>
+            <span class="dir-title">Briefing Alert</span>
+            <span class="dir-sub">Post Android notification</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: MATRIX (CHAT + AGENT TRACE) -->
+      <section class="tab-panel" id="tab-matrix" data-tab="matrix">
+        <div class="matrix-topbar">
+          <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnConvPicker" type="button">💬 <span id="activeConvTitle">Current Directive</span> ▾</button>
+          <div class="matrix-top-actions">
+            <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnNewChat" type="button">+ New</button>
+            <button class="ag-btn ag-btn-text ag-btn-sm" id="btnClearChat" type="button">Delete</button>
+          </div>
+        </div>
+
+        <div class="chat-feed" id="chatFeed"></div>
+
+        <div class="matrix-composer-wrap">
+          <div class="attachment-strip" id="attachmentStrip" hidden></div>
+          <form class="matrix-composer" id="matrixForm">
+            <button class="ag-btn ag-btn-icon ag-btn-tonal" id="btnAttach" type="button" title="Attach Image or Camera">＋</button>
+            <textarea class="ag-textarea matrix-input" id="matrixInput" rows="1" placeholder="Command ULTRON (tools, shell, MCP, memory)…"></textarea>
+            <button class="ag-btn ag-btn-icon ag-btn-outlined" id="btnMatrixMic" type="button" title="Dictate">🎙</button>
+            <button class="ag-btn" id="btnMatrixSend" type="submit">Run</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: SYSTEMS (HARDWARE + EXPOSED MCP DECK) -->
+      <section class="tab-panel" id="tab-systems" data-tab="systems">
+        <div class="subtab-row ag-segmented" id="systemsSubtabs">
+          <button class="is-selected" data-sub="hardware" type="button">Hardware</button>
+          <button data-sub="notes" type="button">Notes</button>
+          <button data-sub="themes" type="button">Themes</button>
+          <button data-sub="browser" type="button">Browser</button>
+          <button data-sub="flow" type="button">Flow</button>
+          <button data-sub="terminal" type="button">Shell</button>
+        </div>
+
+        <!-- Hardware Deck -->
+        <div class="subpanel is-active" id="sub-hardware">
+          <div class="ag-row" style="justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="ag-section" style="margin: 0;">Live Device Telemetry</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnRefreshTelemetry" type="button">↻ Refresh</button>
+          </div>
+          <div class="stats-grid" id="telemetryCards"></div>
+
+          <div class="ag-section">Hardware Matrix</div>
+          <div class="ag-card ag-card-outlined hw-card">
+            <div class="ag-row hw-btn-row">
+              <button class="ag-btn ag-btn-tonal" id="hwTorchBtn" type="button">🔦 Torch: Off</button>
+              <button class="ag-btn ag-btn-tonal" id="hwVibrateBtn" type="button">📳 Pulse</button>
+              <button class="ag-btn ag-btn-tonal" id="hwWifiScanBtn" type="button">📶 Wi-Fi Scan</button>
+              <button class="ag-btn ag-btn-tonal" id="hwLocationBtn" type="button">📍 Location</button>
+              <button class="ag-btn ag-btn-tonal" id="hwClipReadBtn" type="button">📋 Read Clip</button>
+              <button class="ag-btn ag-btn-tonal" id="hwNotifyBtn" type="button">🔔 Test Alert</button>
+            </div>
+            <div class="slider-row">
+              <label class="ag-caption" for="sliderBrightness">Screen Brightness (<span id="valBrightness">128</span>)</label>
+              <input type="range" id="sliderBrightness" min="0" max="255" value="128">
+            </div>
+            <div class="slider-row">
+              <label class="ag-caption" for="sliderVolume">Media Volume (<span id="valVolume">--</span>)</label>
+              <input type="range" id="sliderVolume" min="0" max="160" value="80">
+            </div>
+            <form class="ag-row" id="ttsTestForm" style="margin-top: 8px; gap: 8px;">
+              <input class="ag-input ag-grow" id="ttsTestInput" type="text" placeholder="Speak phrase via ULTRON TTS…">
+              <button class="ag-btn ag-btn-sm" type="submit">Speak</button>
+            </form>
+          </div>
+          <pre class="mono-output" id="hwOutput" hidden></pre>
+        </div>
+
+        <!-- Notes MCP -->
+        <div class="subpanel" id="sub-notes">
+          <div class="ag-row" style="justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="ag-section" style="margin: 0;">AntiGem Notes (notes_mcp)</span>
+            <div class="ag-row" style="gap: 6px;">
+              <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnAddNote" type="button">+ Note</button>
+              <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnRefreshNotes" type="button">↻</button>
+            </div>
+          </div>
+          <div id="notesList" class="ag-stack"></div>
+        </div>
+
+        <!-- Theme MCP -->
+        <div class="subpanel" id="sub-themes">
+          <div class="ag-row" style="justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="ag-section" style="margin: 0;">AntiGem Appearance (theme_mcp)</span>
+            <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnRefreshThemes" type="button">↻</button>
+          </div>
+          <div class="ag-card ag-card-filled" style="padding: 14px; margin-bottom: 12px;">
+            <div class="ag-row" style="justify-content: space-between; align-items: center;">
+              <div>
+                <div class="ag-title-m">ULTRON Crimson Obsidian Theme</div>
+                <div class="ag-caption ag-muted">Create &amp; apply custom dark theme in AntiGem</div>
+              </div>
+              <button class="ag-btn ag-btn-sm" id="btnForgeUltronTheme" type="button">Forge &amp; Apply</button>
+            </div>
+            <div class="ag-chips" style="margin-top: 10px;">
+              <button class="ag-chip" data-mode="DARK" type="button">🌙 Dark</button>
+              <button class="ag-chip" data-mode="LIGHT" type="button">☀ Light</button>
+              <button class="ag-chip" data-mode="SYSTEM" type="button">⚙ System</button>
+            </div>
+          </div>
+          <div id="themesList" class="ag-stack"></div>
+        </div>
+
+        <!-- Browser MCP -->
+        <div class="subpanel" id="sub-browser">
+          <div class="ag-row" style="justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="ag-section" style="margin: 0;">Chrome Control (browser_mcp)</span>
+            <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnRefreshTabs" type="button">↻ Tabs</button>
+          </div>
+          <form class="ag-row" id="browserOpenForm" style="gap: 8px; margin-bottom: 12px;">
+            <input class="ag-input ag-grow" id="browserUrlInput" type="url" placeholder="https://example.com">
+            <button class="ag-btn ag-btn-sm" type="submit">Open</button>
+          </form>
+          <div id="browserTabsList" class="ag-stack"></div>
+        </div>
+
+        <!-- Google Flow MCP -->
+        <div class="subpanel" id="sub-flow">
+          <div class="ag-row" style="justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="ag-section" style="margin: 0;">Google Flow Studio</span>
+            <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnRefreshFlow" type="button">↻ Status</button>
+          </div>
+          <div class="ag-card ag-card-outlined" style="padding: 14px; margin-bottom: 12px;">
+            <div id="flowStatusBox" class="ag-body-s ag-muted">Tap Status to inspect Google Flow session.</div>
+            <form class="ag-stack" id="flowGenForm" style="margin-top: 10px; gap: 8px;">
+              <textarea class="ag-textarea" id="flowPromptInput" rows="2" placeholder="Describe an image or video to generate in Google Flow…"></textarea>
+              <div class="ag-row" style="gap: 8px;">
+                <button class="ag-btn ag-btn-sm" id="btnFlowGenImg" type="submit">🎨 Generate Image</button>
+                <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnFlowGenVid" type="button">🎬 Generate Video</button>
+              </div>
+            </form>
+          </div>
+          <div id="flowOutputBox" class="ag-stack"></div>
+        </div>
+
+        <!-- Terminal / Shell -->
+        <div class="subpanel" id="sub-terminal">
+          <div class="ag-section">Direct Termux Shell</div>
+          <form class="ag-row" id="shellRunForm" style="gap: 8px; margin-bottom: 10px;">
+            <input class="ag-input ag-grow ag-mono" id="shellCmdInput" type="text" placeholder="e.g. bash ~/projects/phonehealth/health.sh">
+            <button class="ag-btn ag-btn-sm" type="submit">Exec</button>
+          </form>
+          <pre class="mono-output" id="shellOutput">$ ready</pre>
+
+          <div class="ag-row" style="justify-content: space-between; align-items: center; margin-top: 14px;">
+            <span class="ag-section" style="margin: 0;">AntiGem Terminal Tabs (terminal_mcp)</span>
+            <div class="ag-row" style="gap: 6px;">
+              <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnCreateTermTab" type="button">+ Tab</button>
+              <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnRefreshTermTabs" type="button">↻</button>
+            </div>
+          </div>
+          <div id="terminalTabsList" class="ag-stack" style="margin-top: 8px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CORTEX (MEMORY, AUTONOMY, SETTINGS, PERMISSIONS) -->
+      <section class="tab-panel" id="tab-cortex" data-tab="cortex">
+        <div class="subtab-row ag-segmented" id="cortexSubtabs">
+          <button class="is-selected" data-sub="memory" type="button">Memory</button>
+          <button data-sub="autonomy" type="button">Autonomy</button>
+          <button data-sub="settings" type="button">Brain &amp; Key</button>
+          <button data-sub="perms" type="button">Access</button>
+        </div>
+
+        <!-- Memory Vault -->
+        <div class="subpanel is-active" id="sub-memory">
+          <div class="ag-row" style="gap: 8px; margin-bottom: 10px;">
+            <input class="ag-input ag-grow" id="memSearchInput" type="search" placeholder="Search ULTRON memory…">
+            <button class="ag-btn ag-btn-sm" id="btnAddMemory" type="button">+ Save</button>
+          </div>
+          <div id="memoriesList" class="ag-stack"></div>
+        </div>
+
+        <!-- Autonomy: Background Tasks, Routines, Reminders, Audit -->
+        <div class="subpanel" id="sub-autonomy">
+          <div class="ag-section">Background Watchdogs (AntiGem.background)</div>
+          <div class="ag-card ag-card-outlined" style="padding: 14px;">
+            <div class="ag-row" style="justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <div>
+                <div class="ag-title-m">Thermal &amp; Power Guardian (15m)</div>
+                <div class="ag-caption ag-muted" id="guardianStatusText">Not registered</div>
+              </div>
+              <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnToggleGuardian" type="button">Enable</button>
+            </div>
+            <div class="ag-row" style="justify-content: space-between; align-items: center;">
+              <div>
+                <div class="ag-title-m">Daily 08:00 Briefing</div>
+                <div class="ag-caption ag-muted" id="briefingStatusText">Not scheduled</div>
+              </div>
+              <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnToggleBriefing" type="button">Enable</button>
+            </div>
+            <div class="ag-row" style="gap: 8px; margin-top: 10px;">
+              <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnRunGuardianNow" type="button">▶ Test Guardian Now</button>
+              <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnScheduleReminder" type="button">⏰ New Reminder</button>
+            </div>
+          </div>
+
+          <div class="ag-row" style="justify-content: space-between; align-items: center; margin-top: 14px;">
+            <span class="ag-section" style="margin: 0;">Termux Bridge Routines</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnAddRoutine" type="button">+ Routine</button>
+          </div>
+          <div id="routinesList" class="ag-stack" style="margin-top: 8px;"></div>
+
+          <div class="ag-row" style="justify-content: space-between; align-items: center; margin-top: 14px;">
+            <span class="ag-section" style="margin: 0;">Tool Audit Trail</span>
+            <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnRefreshAudit" type="button">↻</button>
+          </div>
+          <div id="auditList" class="ag-stack" style="margin-top: 8px;"></div>
+        </div>
+
+        <!-- Settings & Brain Config -->
+        <div class="subpanel" id="sub-settings">
+          <div class="ag-section">AI Brain &amp; API Configuration</div>
+          <div class="ag-card ag-card-outlined settings-card">
+            <label class="field-label">Active Brain Engine
+              <select class="ag-input" id="cfgBrain">
+                <option value="opencode">OpenCode (Bridge Free/Local CLI)</option>
+                <option value="gemini">Gemini API (Direct Cloud)</option>
+                <option value="openai">OpenAI / OpenRouter / Compatible</option>
+                <option value="anthropic">Anthropic Claude API</option>
+                <option value="claude">Claude Code CLI (Bridge)</option>
+                <option value="codex">Codex CLI (Bridge)</option>
+              </select>
+            </label>
+            <label class="field-label">Model ID
+              <input class="ag-input" id="cfgModel" type="text" placeholder="opencode/hy4-flash-free">
+            </label>
+            <div class="ag-chips" id="quickModelChips">
+              <button class="ag-chip" data-brain="local" data-model="gemma4-e2b" type="button">GEMMA 4 E2B (on-device)</button>
+              <button class="ag-chip" data-brain="local" data-model="deepseek-r1-distill-qwen-1.5b" type="button">DEEPSEEK-R1 1.5B (on-device)</button>
+              <button class="ag-chip" data-brain="local" data-model="nemotron-3-nano-4b" type="button">NEMOTRON 3 NANO 4B (on-device)</button>
+              <button class="ag-chip" data-brain="opencode" data-model="opencode/hy4-flash-free" type="button">HY4 Flash (Free)</button>
+              <button class="ag-chip" data-brain="opencode" data-model="opencode/deepseek-v4.1-flash-free" type="button">DeepSeek V4.1 (Free)</button>
+              <button class="ag-chip" data-brain="opencode" data-model="opencode/nemotron-3.5-super-vl-free" type="button">Nemotron VL (Free)</button>
+              <button class="ag-chip" data-brain="gemini" data-model="gemini-2.5-flash" type="button">Gemini 2.5 Flash</button>
+              <button class="ag-chip" data-brain="openai" data-model="gpt-4o-mini" type="button">GPT-4o Mini</button>
+            </div>
+            <label class="field-label">Gemini API Key
+              <input class="ag-input" id="cfgGeminiKey" type="password" placeholder="AIza...">
+            </label>
+            <label class="field-label">OpenAI / OpenRouter Key
+              <input class="ag-input" id="cfgOpenaiKey" type="password" placeholder="sk-...">
+            </label>
+            <label class="field-label">OpenAI-Compatible Base URL
+              <input class="ag-input" id="cfgOpenaiBase" type="url" placeholder="https://api.openai.com/v1">
+            </label>
+            <label class="field-label">Anthropic API Key
+              <input class="ag-input" id="cfgAnthropicKey" type="password" placeholder="sk-ant-...">
+            </label>
+          </div>
+
+          <div class="ag-section">Voice &amp; Persona</div>
+          <div class="ag-card ag-card-outlined settings-card">
+            <label class="field-label">Persona Intensity
+              <select class="ag-input" id="cfgPersona">
+                <option value="sovereign">Sovereign Ultron (Sharp, commanding, witty)</option>
+                <option value="tactical">Tactical Ops (Ultra-concise, zero fluff)</option>
+                <option value="jarvis">Balanced Jarvis-Ultron Hybrid</option>
+              </select>
+            </label>
+            <label class="field-label">Voice Output Engine
+              <select class="ag-input" id="cfgTtsEngine">
+                <option value="auto">Auto (Termux Native TTS → WebView fallback)</option>
+                <option value="termux">Termux Native TTS only</option>
+                <option value="webview">WebView SpeechSynthesis only</option>
+                <option value="off">Silent (No Auto-Speak)</option>
+              </select>
+            </label>
+            <div class="ag-row" style="justify-content: space-between; align-items: center;">
+              <span>Auto-speak replies from Voice Core</span>
+              <input class="ag-switch" id="cfgAutoSpeak" type="checkbox">
+            </div>
+          </div>
+
+          <div class="ag-section">Local Termux Bridge (Port 7747)</div>
+          <div class="ag-card ag-card-outlined settings-card">
+            <label class="field-label">Bridge URL
+              <input class="ag-input ag-mono" id="cfgBridgeUrl" type="url" value="http://127.0.0.1:7747">
+            </label>
+            <label class="field-label">Bridge Auth Token
+              <input class="ag-input ag-mono" id="cfgBridgeToken" type="password" placeholder="Auto-loaded from ~/projects/ultron-bridge/data/token.txt">
+            </label>
+            <div class="ag-row" style="gap: 8px;">
+              <button class="ag-btn ag-btn-sm" id="btnSaveSettings" type="button">Save Config</button>
+              <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnAutoPairBridge" type="button">Auto-Pair Token</button>
+              <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnBootBridge" type="button">⚡ Boot Bridge</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Permissions Matrix -->
+        <div class="subpanel" id="sub-perms">
+          <div class="ag-row" style="justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="ag-section" style="margin: 0;">Android &amp; AntiGem Permissions</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="btnReqAllPerms" type="button">Request Missing</button>
+          </div>
+          <div id="permsList" class="ag-stack"></div>
+          <div class="ag-row" style="gap: 8px; margin-top: 12px;">
+            <button class="ag-btn ag-btn-outlined ag-btn-sm" id="btnPickFolder" type="button">📁 Grant Extra Folder</button>
+            <button class="ag-btn ag-btn-text ag-btn-sm" id="btnOpenConsole" type="button">🛠 Dev Console</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="ag-navbar ultron-nav">
+      <button class="ag-navbar-item is-active" data-nav="core" type="button">
+        <span class="ag-navbar-icon">◎</span>
+        <span class="ag-navbar-label">Core</span>
+      </button>
+      <button class="ag-navbar-item" data-nav="matrix" type="button">
+        <span class="ag-navbar-icon">⌘</span>
+        <span class="ag-navbar-label">Matrix</span>
+      </button>
+      <button class="ag-navbar-item" data-nav="systems" type="button">
+        <span class="ag-navbar-icon">⚙</span>
+        <span class="ag-navbar-label">Systems</span>
+      </button>
+      <button class="ag-navbar-item" data-nav="cortex" type="button">
+        <span class="ag-navbar-icon">◈</span>
+        <span class="ag-navbar-label">Cortex</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Conversation history overlay -->
+  <div class="conv-picker-overlay" id="convPickerOverlay" hidden>
+    <div class="conv-picker-sheet">
+      <div class="ag-row" style="justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="ag-section" style="margin:0;">Saved Directives</span>
+        <button class="ag-btn ag-btn-text ag-btn-sm" id="btnConvPickerClose" type="button">✕ Close</button>
+      </div>
+      <div class="conv-picker-list" id="convPickerList"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
