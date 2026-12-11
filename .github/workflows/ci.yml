@@ -18,7 +18,7 @@ jobs:
         run: |
           for f in ultron-bridge/*.mjs; do node --check "$f"; done
       - name: Tests
-        run: node --test ultron-bridge/test/
+        run: node --test ultron-bridge/test/*.test.mjs
 
   mini-app:
     name: Mini App · syntax
@@ -39,9 +39,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - name: Install SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" > /dev/null
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.6.0"
