@@ -426,6 +426,16 @@ function hideConversationPicker() {
 
 
 
+const WAKE_PHRASES = ['hey ultron', 'hi ultron', 'okay ultron', 'ok ultron'];
+
+function stripWakePhrase(text) {
+  const lower = text.toLowerCase();
+  for (const w of WAKE_PHRASES) {
+    if (lower.startsWith(w)) return text.slice(w.length).replace(/^[\s,.:!?-]+/, '');
+  }
+  return null;
+}
+
 async function startVoiceCommand() {
   if (!state.bridgeOnline) { toast('Bridge offline'); return; }
   if (state.listening) return;
@@ -437,7 +447,15 @@ async function startVoiceCommand() {
     const transcript = String(out.transcript || out.stdout || '').trim();
     if (transcript) {
       setCoreTranscript(`Heard: "${transcript}"`);
-      sendDirective(transcript, { voice: true });
+      const rest = stripWakePhrase(transcript);
+      if (rest !== null && rest.length === 0) {
+        // Wake phrase alone: acknowledge and keep listening
+        setCoreTranscript('"Yes, boss?"');
+        await speak('Yes, boss?');
+        if (state.liveMode) setTimeout(() => startVoiceCommand(), 900);
+      } else {
+        sendDirective(rest !== null && rest.length > 0 ? rest : transcript, { voice: true });
+      }
     } else {
       setCoreState('STANDBY');
       setHeaderSub('NO VOICE DETECTED');
